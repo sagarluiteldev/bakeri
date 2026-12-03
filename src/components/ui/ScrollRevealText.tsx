@@ -15,6 +15,13 @@ export default function ScrollRevealText({
   const containerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const words = containerRef.current?.querySelectorAll(".reveal-word");
       if (!words?.length) return;
@@ -30,7 +37,7 @@ export default function ScrollRevealText({
             trigger: containerRef.current,
             start: "top 86%",
             end: "bottom 42%",
-            scrub: 0.5,
+            scrub: true,
           },
         }
       );

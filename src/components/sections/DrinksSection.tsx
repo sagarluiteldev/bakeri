@@ -26,7 +26,7 @@ export default function DrinksSection() {
           trigger: sectionRef.current,
           start: "top bottom",
           end: "center top",
-          scrub: 0.85,
+          scrub: true,
         },
       });
     }, sectionRef);

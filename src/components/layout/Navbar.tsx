@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandLogo from "@/components/ui/BrandLogo";
 import PillButton from "@/components/ui/PillButton";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
 const DROPDOWN_COL_ONE = [
   { label: "HOME", href: "/" },
@@ -57,6 +58,7 @@ function NavLinkItem({
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { lenis } = useSmoothScroll();
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [pinnedByClick, setPinnedByClick] = useState(false);
@@ -115,10 +117,12 @@ export default function Navbar() {
     if (!menuOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
     return () => {
       document.body.style.overflow = prevOverflow;
+      lenis?.start();
     };
-  }, [menuOpen]);
+  }, [menuOpen, lenis]);
 
   const handleDropdownPointerEnter = (e: PointerEvent<HTMLDivElement>) => {
     if (
@@ -300,6 +304,7 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id={drawerId}
+          data-lenis-prevent
           className="fixed inset-x-0 top-[84px] bottom-0 z-40 overflow-y-auto bg-white px-[20px] pt-[10px] pb-[120px] min-[810px]:px-[30px] min-[1500px]:hidden"
         >
           <div className="flex flex-col items-start gap-[20px]">

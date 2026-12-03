@@ -91,7 +91,7 @@ export default function HeroSection() {
     if (!target) return;
     e.preventDefault();
     if (lenis) {
-      lenis.scrollTo(target);
+      lenis.scrollTo(target, { duration: 1.1 });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }

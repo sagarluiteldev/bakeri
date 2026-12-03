@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -21,18 +22,18 @@ export default function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
-  const rafCallbackRef = useRef<((time: number) => void) | null>(null);
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,
       orientation: "vertical",
       gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      stopInertiaOnNavigate: true,
     });
 
     setLenisInstance(lenis);
@@ -41,23 +42,35 @@ export default function SmoothScrollProvider({
     const update = (time: number) => {
       lenis.raf(time * 1000);
     };
-    rafCallbackRef.current = update;
 
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
-    const handleResize = () => ScrollTrigger.refresh();
-    window.addEventListener("resize", handleResize);
+    let active = true;
+    document.fonts?.ready.then(() => {
+      if (active) {
+        lenis.resize();
+        ScrollTrigger.refresh();
+      }
+    });
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      if (rafCallbackRef.current) {
-        gsap.ticker.remove(rafCallbackRef.current);
-      }
+      active = false;
+      gsap.ticker.remove(update);
       lenis.destroy();
       setLenisInstance(null);
     };
   }, []);
+
+  useEffect(() => {
+    if (!lenisInstance) return;
+    lenisInstance.reset();
+    const frame = requestAnimationFrame(() => {
+      lenisInstance.resize();
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, lenisInstance]);
 
   return (
     <SmoothScrollContext.Provider value={{ lenis: lenisInstance }}>
