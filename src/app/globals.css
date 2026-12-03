@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #f9f1dd;
+  --color-cream-soft: #fcf8ee;
+  --color-espresso: #552d24;
+  --color-taupe: #d5cdb9;
+  --color-lime: #d6de67;
+  --color-pink: #ff95c3;
+  --color-sky: #b9dbfd;
+  --color-lavender: #c9caf8;
+  --color-butter: #f9e47c;
+  --color-orange: #f6700f;
+  --color-ink: #1f1f1f;
+  --color-white: #ffffff;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-cream-soft: var(--color-cream-soft);
+  --color-espresso: var(--color-espresso);
+  --color-taupe: var(--color-taupe);
+  --color-lime: var(--color-lime);
+  --color-pink: var(--color-pink);
+  --color-sky: var(--color-sky);
+  --color-lavender: var(--color-lavender);
+  --color-butter: var(--color-butter);
+  --color-orange: var(--color-orange);
+  --color-ink: var(--color-ink);
+
+  --font-display: var(--font-boldonse), sans-serif;
+  --font-sans: var(--font-manrope), sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-boldonse), sans-serif;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Postage stamp scalloped edge for Contact Info card */
+.stamp-card-lavender {
+  position: relative;
+  background-color: #c9caf8;
+  --r: 10px;
+  mask:
+    radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) round;
+  -webkit-mask:
+    radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) round;
+}
